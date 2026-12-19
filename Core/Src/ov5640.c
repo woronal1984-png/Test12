@@ -10,6 +10,7 @@
 #include "ov5640.h"
 #include "dcmi.h"   // HAL DCMI драйвер
 #include "i2c.h"    // HAL I2C драйвер
+#include <string.h>
 
 // Глобальные переменные
 //uint32_t  g_camera_frame[IMAGE_DMA_WORDS] __attribute__((aligned(32)));
@@ -194,8 +195,11 @@ void OV5640_StartCapture(void) {
     // Запуск DCMI в режиме одиночного снимка (Snapshot) DCMI_MODE_SNAPSHOT   DCMI_MODE_CONTINUOUS
     // Адрес буфера, размер в байтах (преобразуем кол-во пикселов -> байты)
 
+
 	HAL_StatusTypeDef capture_status;
 	capture_status = HAL_DCMI_Start_DMA(&hdcmi,DCMI_MODE_SNAPSHOT, (uint32_t)g_camera_frame,IMAGE_DMA_WORDS);
+
+	if (capture_status == HAL_OK) __HAL_DCMI_ENABLE_IT(&hdcmi, DCMI_IT_LINE);
 
 }
 

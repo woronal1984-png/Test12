@@ -11,8 +11,8 @@
 
 
 // Размеры кадра (VGA)
-#define IMAGE_WIDTH 500
-#define IMAGE_HEIGHT 500
+#define IMAGE_WIDTH 480
+#define IMAGE_HEIGHT 480
 
 // Количество пикселей
 #define IMAGE_PIXELS  (IMAGE_WIDTH * IMAGE_HEIGHT)  // 250 000 pixel

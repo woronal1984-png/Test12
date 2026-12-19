@@ -1,0 +1,1143 @@
+{
+    "_allocate_inputs": 4,
+    "_allocate_outputs": 4,
+    "cli_parameters": "generate --name mynetwork -m C:/Users/Alex/source/repos/LearnModelDetectDrone/model_int8.tflite --type tflite --compression none --verbosity 1 --workspace C:\\Users\\Alex\\AppData\\Local\\Temp\\mxAI_workspace4296827348817008999565165201587800 --output C:\\Users\\Alex\\.stm32cubemx\\network_output --allocate-inputs --series stm32h7 --allocate-outputs",
+    "cli_version": {
+        "major": 1,
+        "micro": 0,
+        "minor": 7
+    },
+    "cli_version_str": "1.7.0",
+    "code_size": 0,
+    "compression": {
+        "factor": null,
+        "layers": {}
+    },
+    "date_time": "Thu Nov  5 23:44:09 2026",
+    "error": 0,
+    "error_str": [],
+    "exec_cmd": "generate",
+    "exec_duration": 0.0,
+    "hash": "d5ba9933630d8fe49f0a57aadefb7ac1",
+    "inputs": [
+        "serving_default_input0"
+    ],
+    "layers": [
+        {
+            "c_id": [
+                0
+            ],
+            "extras": {
+                "n_macc": 0,
+                "n_params": 0,
+                "psize": 0,
+                "rom_output": {
+                    "c_size": 262144,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        256,
+                        256,
+                        4,
+                        1
+                    ]
+                },
+                "rom_size": 640
+            },
+            "id": 0,
+            "inputs": [],
+            "name": "serving_default_input0",
+            "original": "",
+            "type": "Input"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 9437200,
+                "n_params": 592,
+                "psize": 640,
+                "rom_output": {
+                    "c_size": 262144,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        128,
+                        128,
+                        16,
+                        1
+                    ]
+                },
+                "rom_size": 0
+            },
+            "id": 0,
+            "inputs": [
+                "serving_default_input0"
+            ],
+            "name": "conv2d_0",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 262144,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 0,
+            "inputs": [
+                "conv2d_0"
+            ],
+            "name": "nl_0_nl",
+            "original": "CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                1,
+                2
+            ],
+            "extras": {
+                "n_macc": 589840,
+                "n_params": 160,
+                "psize": 208,
+                "rom_output": {
+                    "c_size": 65536,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        64,
+                        64,
+                        16,
+                        1
+                    ]
+                },
+                "rom_size": 208
+            },
+            "id": 1,
+            "inputs": [
+                "nl_0_nl"
+            ],
+            "name": "conv2d_1",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 65536,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 1,
+            "inputs": [
+                "conv2d_1"
+            ],
+            "name": "nl_1_nl",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                3
+            ],
+            "extras": {
+                "n_macc": 1572888,
+                "n_params": 408,
+                "psize": 480,
+                "rom_output": {
+                    "c_size": 98304,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        64,
+                        64,
+                        24,
+                        1
+                    ]
+                },
+                "rom_size": 480
+            },
+            "id": 2,
+            "inputs": [
+                "nl_1_nl"
+            ],
+            "name": "conv2d_2",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 98304,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 2,
+            "inputs": [
+                "conv2d_2"
+            ],
+            "name": "nl_2_nl",
+            "original": "CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                4,
+                5
+            ],
+            "extras": {
+                "n_macc": 884760,
+                "n_params": 240,
+                "psize": 312,
+                "rom_output": {
+                    "c_size": 98304,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        64,
+                        64,
+                        24,
+                        1
+                    ]
+                },
+                "rom_size": 312
+            },
+            "id": 3,
+            "inputs": [
+                "nl_2_nl"
+            ],
+            "name": "conv2d_3",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 98304,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 3,
+            "inputs": [
+                "conv2d_3"
+            ],
+            "name": "nl_3_nl",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                6
+            ],
+            "extras": {
+                "n_macc": 3145760,
+                "n_params": 800,
+                "psize": 896,
+                "rom_output": {
+                    "c_size": 131072,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        64,
+                        64,
+                        32,
+                        1
+                    ]
+                },
+                "rom_size": 896
+            },
+            "id": 4,
+            "inputs": [
+                "nl_3_nl"
+            ],
+            "name": "conv2d_4",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 131072,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 4,
+            "inputs": [
+                "conv2d_4"
+            ],
+            "name": "nl_4_nl",
+            "original": "CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                7,
+                8
+            ],
+            "extras": {
+                "n_macc": 294944,
+                "n_params": 320,
+                "psize": 416,
+                "rom_output": {
+                    "c_size": 32768,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        32,
+                        1
+                    ]
+                },
+                "rom_size": 416
+            },
+            "id": 5,
+            "inputs": [
+                "nl_4_nl"
+            ],
+            "name": "conv2d_5",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 32768,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 5,
+            "inputs": [
+                "conv2d_5"
+            ],
+            "name": "nl_5_nl",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                9
+            ],
+            "extras": {
+                "n_macc": 1572912,
+                "n_params": 1584,
+                "psize": 1728,
+                "rom_output": {
+                    "c_size": 49152,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        48,
+                        1
+                    ]
+                },
+                "rom_size": 1728
+            },
+            "id": 6,
+            "inputs": [
+                "nl_5_nl"
+            ],
+            "name": "conv2d_6",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 49152,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 6,
+            "inputs": [
+                "conv2d_6"
+            ],
+            "name": "nl_6_nl",
+            "original": "CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                10
+            ],
+            "extras": {
+                "n_macc": 9437376,
+                "n_params": 9408,
+                "psize": 9984,
+                "rom_output": {
+                    "c_size": 196608,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        192,
+                        1
+                    ]
+                },
+                "rom_size": 9984
+            },
+            "id": 7,
+            "inputs": [
+                "nl_6_nl"
+            ],
+            "name": "conv2d_7",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 196608,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 7,
+            "inputs": [
+                "conv2d_7"
+            ],
+            "name": "nl_7_nl",
+            "original": "CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                11,
+                12
+            ],
+            "extras": {
+                "n_macc": 1769664,
+                "n_params": 1920,
+                "psize": 2496,
+                "rom_output": {
+                    "c_size": 196608,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        192,
+                        1
+                    ]
+                },
+                "rom_size": 2496
+            },
+            "id": 8,
+            "inputs": [
+                "nl_7_nl"
+            ],
+            "name": "conv2d_8",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 196608,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 8,
+            "inputs": [
+                "conv2d_8"
+            ],
+            "name": "nl_8_nl",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                13
+            ],
+            "extras": {
+                "n_macc": 9437232,
+                "n_params": 9264,
+                "psize": 9408,
+                "rom_output": {
+                    "c_size": 49152,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        48,
+                        1
+                    ]
+                },
+                "rom_size": 9408
+            },
+            "id": 9,
+            "inputs": [
+                "nl_8_nl"
+            ],
+            "name": "conv2d_9",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [
+                14
+            ],
+            "extras": {
+                "n_macc": 49152,
+                "n_params": 0,
+                "psize": 0,
+                "rom_output": {
+                    "c_size": 49152,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        48,
+                        1
+                    ]
+                },
+                "rom_size": 0
+            },
+            "id": 10,
+            "inputs": [
+                "nl_6_nl",
+                "conv2d_9"
+            ],
+            "name": "eltwise_10",
+            "original": "ADD",
+            "type": "Eltwise"
+        },
+        {
+            "c_id": [
+                15,
+                16
+            ],
+            "extras": {
+                "n_macc": 442416,
+                "n_params": 480,
+                "psize": 624,
+                "rom_output": {
+                    "c_size": 49152,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        48,
+                        1
+                    ]
+                },
+                "rom_size": 624
+            },
+            "id": 11,
+            "inputs": [
+                "eltwise_10"
+            ],
+            "name": "conv2d_11",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 49152,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 11,
+            "inputs": [
+                "conv2d_11"
+            ],
+            "name": "nl_11_nl",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                17
+            ],
+            "extras": {
+                "n_macc": 3145792,
+                "n_params": 3136,
+                "psize": 3328,
+                "rom_output": {
+                    "c_size": 65536,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        64,
+                        1
+                    ]
+                },
+                "rom_size": 3328
+            },
+            "id": 12,
+            "inputs": [
+                "nl_11_nl"
+            ],
+            "name": "conv2d_12",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 65536,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 12,
+            "inputs": [
+                "conv2d_12"
+            ],
+            "name": "nl_12_nl",
+            "original": "CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                18
+            ],
+            "extras": {
+                "n_macc": 16777472,
+                "n_params": 16640,
+                "psize": 17408,
+                "rom_output": {
+                    "c_size": 262144,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        256,
+                        1
+                    ]
+                },
+                "rom_size": 17408
+            },
+            "id": 13,
+            "inputs": [
+                "nl_12_nl"
+            ],
+            "name": "conv2d_13",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 262144,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 13,
+            "inputs": [
+                "conv2d_13"
+            ],
+            "name": "nl_13_nl",
+            "original": "CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                19,
+                20
+            ],
+            "extras": {
+                "n_macc": 2359552,
+                "n_params": 2560,
+                "psize": 3328,
+                "rom_output": {
+                    "c_size": 262144,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        256,
+                        1
+                    ]
+                },
+                "rom_size": 3328
+            },
+            "id": 14,
+            "inputs": [
+                "nl_13_nl"
+            ],
+            "name": "conv2d_14",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 262144,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 14,
+            "inputs": [
+                "conv2d_14"
+            ],
+            "name": "nl_14_nl",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                21
+            ],
+            "extras": {
+                "n_macc": 16777280,
+                "n_params": 16448,
+                "psize": 16640,
+                "rom_output": {
+                    "c_size": 65536,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        64,
+                        1
+                    ]
+                },
+                "rom_size": 16640
+            },
+            "id": 15,
+            "inputs": [
+                "nl_14_nl"
+            ],
+            "name": "conv2d_15",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [
+                22
+            ],
+            "extras": {
+                "n_macc": 65536,
+                "n_params": 0,
+                "psize": 0,
+                "rom_output": {
+                    "c_size": 65536,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        64,
+                        1
+                    ]
+                },
+                "rom_size": 0
+            },
+            "id": 16,
+            "inputs": [
+                "nl_12_nl",
+                "conv2d_15"
+            ],
+            "name": "eltwise_16",
+            "original": "ADD",
+            "type": "Eltwise"
+        },
+        {
+            "c_id": [
+                23,
+                24
+            ],
+            "extras": {
+                "n_macc": 589888,
+                "n_params": 640,
+                "psize": 832,
+                "rom_output": {
+                    "c_size": 65536,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        64,
+                        1
+                    ]
+                },
+                "rom_size": 832
+            },
+            "id": 17,
+            "inputs": [
+                "eltwise_16"
+            ],
+            "name": "conv2d_17",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 65536,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 17,
+            "inputs": [
+                "conv2d_17"
+            ],
+            "name": "nl_17_nl",
+            "original": "DEPTHWISE_CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [
+                25
+            ],
+            "extras": {
+                "n_macc": 2097184,
+                "n_params": 2080,
+                "psize": 2176,
+                "rom_output": {
+                    "c_size": 32768,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        32,
+                        1
+                    ]
+                },
+                "rom_size": 2176
+            },
+            "id": 18,
+            "inputs": [
+                "nl_17_nl"
+            ],
+            "name": "conv2d_18",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 32768,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 18,
+            "inputs": [
+                "conv2d_18"
+            ],
+            "name": "nl_18_nl",
+            "original": "CONV_2D",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 131076,
+                "n_params": 132,
+                "psize": 144,
+                "rom_output": {
+                    "c_size": 4096,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        4,
+                        1
+                    ]
+                },
+                "rom_size": 0
+            },
+            "id": 19,
+            "inputs": [
+                "nl_18_nl"
+            ],
+            "name": "conv2d_19",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [
+                28
+            ],
+            "extras": {
+                "n_macc": 40960,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 144
+            },
+            "id": 20,
+            "inputs": [
+                "conv2d_19"
+            ],
+            "name": "nl_20",
+            "original": "LOGISTIC",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 8192,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 21,
+            "inputs": [
+                "nl_20"
+            ],
+            "name": "conversion_21",
+            "original": "QUANTIZE",
+            "type": "Conversion"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 32769,
+                "n_params": 33,
+                "psize": 36,
+                "rom_output": {
+                    "c_size": 1024,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        1,
+                        1
+                    ]
+                },
+                "rom_size": 0
+            },
+            "id": 22,
+            "inputs": [
+                "nl_18_nl"
+            ],
+            "name": "conv2d_22",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [
+                27
+            ],
+            "extras": {
+                "n_macc": 10240,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 36
+            },
+            "id": 23,
+            "inputs": [
+                "conv2d_22"
+            ],
+            "name": "nl_23",
+            "original": "LOGISTIC",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 2048,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 24,
+            "inputs": [
+                "nl_23"
+            ],
+            "name": "conversion_24",
+            "original": "QUANTIZE",
+            "type": "Conversion"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 32769,
+                "n_params": 33,
+                "psize": 36,
+                "rom_output": {
+                    "c_size": 1024,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        1,
+                        1
+                    ]
+                },
+                "rom_size": 0
+            },
+            "id": 25,
+            "inputs": [
+                "nl_18_nl"
+            ],
+            "name": "conv2d_25",
+            "original": "CONV_2D",
+            "type": "Conv2D"
+        },
+        {
+            "c_id": [
+                26
+            ],
+            "extras": {
+                "n_macc": 10240,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 36
+            },
+            "id": 26,
+            "inputs": [
+                "conv2d_25"
+            ],
+            "name": "nl_26",
+            "original": "LOGISTIC",
+            "type": "Nonlinearity"
+        },
+        {
+            "c_id": [],
+            "extras": {
+                "n_macc": 2048,
+                "n_params": 0,
+                "psize": 0,
+                "rom_size": 0
+            },
+            "id": 27,
+            "inputs": [
+                "nl_26"
+            ],
+            "name": "conversion_27",
+            "original": "QUANTIZE",
+            "type": "Conversion"
+        },
+        {
+            "c_id": [
+                29
+            ],
+            "extras": {
+                "n_macc": 0,
+                "n_params": 0,
+                "psize": 0,
+                "rom_output": {
+                    "c_size": 6144,
+                    "fmt": {
+                        "format": "int8_t"
+                    },
+                    "shape": [
+                        32,
+                        32,
+                        6,
+                        1
+                    ]
+                },
+                "rom_size": 0
+            },
+            "id": 28,
+            "inputs": [
+                "conversion_27",
+                "conversion_21",
+                "conversion_24"
+            ],
+            "name": "concat_28",
+            "original": "CONCATENATION",
+            "type": "Concat"
+        }
+    ],
+    "model_files": [
+        "C:\\Users\\Alex\\source\\repos\\LearnModelDetectDrone\\model_int8.tflite"
+    ],
+    "model_n_params": 66878,
+    "model_name": "model_int8",
+    "model_size": 71120,
+    "model_type": "tflite",
+    "name": "mynetwork",
+    "outputs": [
+        "concat_28"
+    ],
+    "ram_io_size": [
+        262144,
+        6144
+    ],
+    "ram_size": [
+        381188,
+        381188
+    ],
+    "report_version": 1.1,
+    "rom_cfact": 1.0,
+    "rom_heap_inspector": 2048,
+    "rom_inputs": [
+        {
+            "c_size": 262144,
+            "c_type": "int8_t",
+            "name": "serving_default_input0"
+        }
+    ],
+    "rom_n_macc": 80649606,
+    "rom_outputs": [
+        {
+            "c_size": 6144,
+            "c_type": "int8_t",
+            "name": "concat_28"
+        }
+    ],
+    "rom_size": 71120,
+    "strategy": "heap_overlay",
+    "tools_api_version": {
+        "major": 1,
+        "micro": 0,
+        "minor": 7
+    },
+    "tools_version": {
+        "extra": "19520",
+        "major": 8,
+        "micro": 0,
+        "minor": 1
+    },
+    "val_error": -1.0,
+    "val_error_desc": "None (None) #-1",
+    "val_metrics": []
+}

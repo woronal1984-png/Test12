@@ -18,8 +18,10 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "crc.h"
 #include "dcmi.h"
 #include "dma.h"
+#include "fatfs.h"
 #include "i2c.h"
 #include "rtc.h"
 #include "sdmmc.h"
@@ -35,6 +37,9 @@
 #include <stdbool.h>
 #include "st7735.h"
 #include "rgb_convert.h"
+#include "ff.h"
+#include <stdio.h>   // snprintf
+#include <string.h>
 
 /* USER CODE END Includes */
 
@@ -57,7 +62,6 @@
 
 /* USER CODE BEGIN PV */
 
-volatile uint8_t g_frame_capture_complete = 0;
 
 /* USER CODE END PV */
 
@@ -76,10 +80,12 @@ static void MPU_Config(void);
 uint16_t line_count = 0;
 uint32_t frame_count = 0;
 uint32_t vsync_count = 0;
-volatile uint32_t dbg_lines_per_frame;
-volatile uint32_t dbg_vsync_per_frame;
 
+volatile uint8_t g_frame_capture_complete = 0;
+volatile uint32_t g_frame_counter = 0;
 
+FATFS  g_fs;
+FIL    g_file;
 
 /**
  * Ищет первое 32-битное слово, равное нулю.
@@ -102,15 +108,21 @@ bool find_first_zero_word(const uint32_t *buffer, uint32_t size, uint32_t *index
     return false;
 }
 
+uint32_t fps_calc(uint32_t elapsed_ms, uint32_t frames)
+{
+    if (elapsed_ms == 0) return 0;
+    // fps = frames * 1000 / elapsed_ms
+    return (uint32_t)(((uint64_t)frames * 1000u) / elapsed_ms);
+}
 
-
-
-/**
+  /*
   * @brief Обработчик завершения DMA для DCMI
   * HAL вызовет эту функцию, когда передача данных закончится
   */
 void HAL_DCMI_FrameEventCallback(DCMI_HandleTypeDef *hdcmi) {
+
     frame_count++;
+    g_frame_counter++;
     g_frame_capture_complete = 1;
     HAL_DCMI_Stop(hdcmi);   // остановить всё чисто
 
@@ -125,8 +137,6 @@ volatile uint8_t g_camera_error = 0;
 
 void HAL_DCMI_ErrorCallback(DCMI_HandleTypeDef *hdcmi) {
     // Можно зажечь светодиод ошибки или вывести сообщение в UART
-    // Error handler
-    //g_frame_capture_complete = 0xFF; // Специальное значение для ошибки
 	g_camera_error ++;
 }
 
@@ -145,7 +155,78 @@ void HAL_DCMI_VsyncEventCallback(DCMI_HandleTypeDef *hdcmi) {
 }
 
 
+FRESULT sd_fs_init(void)
+{
+    // 1 — монтировать сразу; "" — корень текущего диска
+    return f_mount(&g_fs, "", 1);
+}
 
+
+FRESULT save_raw_frame(void)
+{
+    FRESULT res;
+    UINT    written;
+    char    name[16];
+    FILINFO fno;
+    uint32_t  f_counter = g_frame_counter;
+
+    for (;;)
+        {
+            snprintf(name, sizeof(name), "IMG_%04lu.RAW",
+                     (unsigned long)f_counter);
+
+            // Проверяем, существует ли файл
+            res = f_stat(name, &fno);
+            if (res == FR_NO_FILE)
+            {
+                // Файла нет — можно использовать это имя
+                break;
+            }
+            else if (res == FR_OK)
+            {
+                // Файл существует — пробуем следующий номер
+            	f_counter++;
+                continue;
+            }
+            else
+            {
+                // Другая ошибка (например, нет карты/ФС)
+                return res;
+            }
+        }
+
+
+
+    // Открываем на запись (создать/перезаписать)
+    res = f_open(&g_file, name, FA_CREATE_ALWAYS | FA_WRITE);
+    if (res != FR_OK)
+        return res;
+
+    // Пишем весь буфер
+    res = f_write(&g_file,
+                  (const void *)g_camera_frame,
+                  IMAGE_BUFFER_BYTES,
+                  &written);
+
+    if (res != FR_OK)
+    {
+        f_close(&g_file);
+        return res;
+    }
+
+    if (written != IMAGE_BUFFER_BYTES)
+    {
+        f_close(&g_file);
+        return FR_DISK_ERR;   // записалось меньше, чем просили
+    }
+
+    res = f_close(&g_file);   // важно: именно close сбрасывает данные на карту
+    if (res != FR_OK)
+        return res;
+
+    //g_frame_index++;          // следующее имя — на 1 больше
+    return FR_OK;
+}
 
 /* USER CODE END 0 */
 
@@ -162,6 +243,14 @@ int main(void)
 
   /* MPU Configuration--------------------------------------------------------*/
   MPU_Config();
+
+  /* Enable the CPU Cache */
+
+  /* Enable I-Cache---------------------------------------------------------*/
+  SCB_EnableICache();
+
+  /* Enable D-Cache---------------------------------------------------------*/
+  SCB_EnableDCache();
 
   /* MCU Configuration--------------------------------------------------------*/
 
@@ -190,9 +279,13 @@ int main(void)
   MX_I2C1_Init();
   MX_SPI4_Init();
   MX_SDMMC1_SD_Init();
+  MX_FATFS_Init();
+  MX_CRC_Init();
   /* USER CODE BEGIN 2 */
 
-
+  if (sd_fs_init() != FR_OK) {
+      // карта не смонтирована — обработка ошибки
+  }
 
 
   // 2. Инициализация дисплея
@@ -213,12 +306,11 @@ int main(void)
       // 5. Запуск захвата
       ST7735_DisplayString(10, 70, "Start capture...", ST7735_WHITE, ST7735_BLACK);
 
+      static uint32_t last_ms    = 0;
+      static uint32_t last_frames = 0;
+      uint32_t now_ms = HAL_GetTick();
 
-
-
-      //  Обнулим буфер изображения перед использованием
-      memset(g_camera_frame, 0, sizeof(g_camera_frame));
-//      memset(g_camera_frame, 0xA5, sizeof(g_camera_frame));
+      char buf[16];
 
 
       OV5640_StartCapture();
@@ -235,24 +327,25 @@ int main(void)
 
 	    if (g_frame_capture_complete) {
 	        g_frame_capture_complete = 0;
+	        FRESULT r = save_raw_frame();
+	        now_ms = HAL_GetTick();
+	        if (now_ms - last_ms >= 1000)
+	        {
+	            uint32_t fps = fps_calc(now_ms - last_ms, g_frame_counter - last_frames);
+	            last_ms     = now_ms;
+	            last_frames = g_frame_counter;
+	            snprintf(buf, sizeof(buf), "%lu", (unsigned long)fps);
+	            ST7735_DisplayString(120, 70, buf, ST7735_WHITE, ST7735_BLACK);
+	        }
 
-
-
-
-	        raw8_bggr_to_rgb565(g_camera_frame, rgb_buffer, 500, 500);
+	        raw8_bggr_to_rgb565(g_camera_frame, rgb_buffer, 480, 480);
 	        // Обновить дисплей
 	        ST7735_DrawImage(20, 20, 50, 50,  rgb_buffer);
-
-	        // Небольшая задержка для визуального восприятия
-	        //HAL_Delay(50);
-
-
-	        //  Обнулим буфер изображения перед использованием
-	        //memset(g_camera_frame, 0, sizeof(g_camera_frame));
 
 
 	        // Перезапустить захват, если он остановился
 	        OV5640_StartCapture();
+
 	    }
 
 
@@ -295,10 +388,10 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.LSIState = RCC_LSI_ON;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
-  RCC_OscInitStruct.PLL.PLLM = 5;
-  RCC_OscInitStruct.PLL.PLLN = 192;
+  RCC_OscInitStruct.PLL.PLLM = 2;
+  RCC_OscInitStruct.PLL.PLLN = 240;
   RCC_OscInitStruct.PLL.PLLP = 2;
-  RCC_OscInitStruct.PLL.PLLQ = 8;
+  RCC_OscInitStruct.PLL.PLLQ = 20;
   RCC_OscInitStruct.PLL.PLLR = 4;
   RCC_OscInitStruct.PLL.PLLRGE = RCC_PLL1VCIRANGE_2;
   RCC_OscInitStruct.PLL.PLLVCOSEL = RCC_PLL1VCOWIDE;

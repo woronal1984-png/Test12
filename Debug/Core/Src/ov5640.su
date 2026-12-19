@@ -1,9 +1,8 @@
-../Core/Src/ov5640.c:31:9:OV5640_WriteReg	32	static
-../Core/Src/ov5640.c:53:9:OV5640_ReadReg	32	static
-../Core/Src/ov5640.c:73:10:OV5640_ReadID1	24	static
-../Core/Src/ov5640.c:87:16:OV5640_WriteRegister	32	static
-../Core/Src/ov5640.c:100:16:OV5640_ReadRegister	32	static
-../Core/Src/ov5640.c:112:9:OV5640_ReadID	24	static
-../Core/Src/ov5640.c:122:9:OV5640_Init	32	static
-../Core/Src/ov5640.c:192:6:OV5640_StartCapture	16	static
-../Core/Src/ov5640.c:202:6:OV5640_StopCapture	8	static
+../Core/Src/ov5640.c:101:16:OV5640_ReadRegister	32	static
+../Core/Src/ov5640.c:32:9:OV5640_WriteReg	24	static
+../Core/Src/ov5640.c:54:9:OV5640_ReadReg	24	static
+../Core/Src/ov5640.c:74:10:OV5640_ReadID1	8	static
+../Core/Src/ov5640.c:113:9:OV5640_ReadID	16	static
+../Core/Src/ov5640.c:123:9:OV5640_Init	32	static
+../Core/Src/ov5640.c:193:6:OV5640_StartCapture	8	static
+../Core/Src/ov5640.c:206:6:OV5640_StopCapture	0	static
