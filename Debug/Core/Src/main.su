@@ -6,8 +6,8 @@
 ../Core/Src/main.c:152:6:HAL_DCMI_VsyncEventCallback	0	static
 ../Core/Src/main.c:158:9:sd_fs_init	0	static
 ../Core/Src/main.c:165:9:save_raw_frame	64	static
-../Core/Src/main.c:368:6:SystemClock_Config	128	static,ignoring_inline_asm
-../Core/Src/main.c:428:6:PeriphCommonClock_Config	200	static,ignoring_inline_asm
+../Core/Src/main.c:370:6:SystemClock_Config	120	static,ignoring_inline_asm
+../Core/Src/main.c:430:6:PeriphCommonClock_Config	200	static,ignoring_inline_asm
 ../Core/Src/main.c:237:5:main	56	static,ignoring_inline_asm
-../Core/Src/main.c:492:6:Error_Handler	0	static,ignoring_inline_asm
-../Core/Src/main.c:510:6:assert_failed	0	static
+../Core/Src/main.c:494:6:Error_Handler	0	static,ignoring_inline_asm
+../Core/Src/main.c:512:6:assert_failed	0	static

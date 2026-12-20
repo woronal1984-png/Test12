@@ -10,8 +10,8 @@
 #define INC_RGB_CONVERT_H_
 
 // Размеры исходного Bayer-изображения
-#define BAYER_WIDTH   50
-#define BAYER_HEIGHT  50
+#define BAYER_WIDTH   48
+#define BAYER_HEIGHT  48
 
 // Размеры выходного RGB565 (вдвое меньше)
 #define RGB_WIDTH     (BAYER_WIDTH  )

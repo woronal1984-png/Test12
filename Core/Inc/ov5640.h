@@ -15,13 +15,13 @@
 #define IMAGE_HEIGHT 480
 
 // Количество пикселей
-#define IMAGE_PIXELS  (IMAGE_WIDTH * IMAGE_HEIGHT)  // 250 000 pixel
+#define IMAGE_PIXELS  (IMAGE_WIDTH * IMAGE_HEIGHT)  // 230 400 pixel
 
 // Размер буфера в байтах (RAW = 1 байт на пиксель)
-#define IMAGE_BUFFER_BYTES  (IMAGE_PIXELS * 1)  // 250 000 байт
+#define IMAGE_BUFFER_BYTES  (IMAGE_PIXELS * 1)  // 230 400 байт
 
 // Размер для DMA в 32-битных словах
-#define IMAGE_DMA_WORDS  (IMAGE_BUFFER_BYTES / 4)  // 62 500 слов
+#define IMAGE_DMA_WORDS  (IMAGE_BUFFER_BYTES / 4)  // 57 600 слов
 
 
 // Массив uint16_t (каждый элемент = 1 пиксель)

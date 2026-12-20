@@ -279,13 +279,10 @@ int main(void)
   MX_I2C1_Init();
   MX_SPI4_Init();
   MX_SDMMC1_SD_Init();
-  MX_FATFS_Init();
   MX_CRC_Init();
+  MX_FATFS_Init();
   /* USER CODE BEGIN 2 */
 
-  if (sd_fs_init() != FR_OK) {
-      // карта не смонтирована — обработка ошибки
-  }
 
 
   // 2. Инициализация дисплея
@@ -312,6 +309,11 @@ int main(void)
 
       char buf[16];
 
+      HAL_Delay(100);
+      if (sd_fs_init() != FR_OK) {
+          // карта не смонтирована — обработка ошибки
+    	  ST7735_DisplayString(10, 50, "SD FAIL!", ST7735_WHITE, ST7735_BLACK);
+      }
 
       OV5640_StartCapture();
 
@@ -340,7 +342,7 @@ int main(void)
 
 	        raw8_bggr_to_rgb565(g_camera_frame, rgb_buffer, 480, 480);
 	        // Обновить дисплей
-	        ST7735_DrawImage(20, 20, 50, 50,  rgb_buffer);
+	        ST7735_DrawImage(20, 20, 48, 48,  rgb_buffer);
 
 
 	        // Перезапустить захват, если он остановился
@@ -388,11 +390,11 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.LSIState = RCC_LSI_ON;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSE;
-  RCC_OscInitStruct.PLL.PLLM = 2;
-  RCC_OscInitStruct.PLL.PLLN = 240;
+  RCC_OscInitStruct.PLL.PLLM = 5;
+  RCC_OscInitStruct.PLL.PLLN = 192;
   RCC_OscInitStruct.PLL.PLLP = 2;
-  RCC_OscInitStruct.PLL.PLLQ = 20;
-  RCC_OscInitStruct.PLL.PLLR = 4;
+  RCC_OscInitStruct.PLL.PLLQ = 24;
+  RCC_OscInitStruct.PLL.PLLR = 8;
   RCC_OscInitStruct.PLL.PLLRGE = RCC_PLL1VCIRANGE_2;
   RCC_OscInitStruct.PLL.PLLVCOSEL = RCC_PLL1VCOWIDE;
   RCC_OscInitStruct.PLL.PLLFRACN = 0;
