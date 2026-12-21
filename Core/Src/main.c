@@ -309,13 +309,13 @@ int main(void)
 
       char buf[16];
 
-      HAL_Delay(1500);
+      HAL_Delay(1000);
       FRESULT sd_res = sd_fs_init();
       if (sd_res != FR_OK) {
           // карта не смонтирована — обработка ошибки
     	  char err_buf[32];
     	  snprintf(err_buf, sizeof(err_buf), "SD ERR:%d", (int)sd_res);
-    	  ST7735_DisplayString(10, 50, err_buf, ST7735_RED, ST7735_BLACK);
+    	  ST7735_DisplayString(10, 50, err_buf, ST7735_WHITE, ST7735_BLACK);
 
     	  while(1) {
     	          // Бесконечный цикл — ждём перезагрузки
@@ -323,7 +323,7 @@ int main(void)
     	      }
       } else {
     	    // Успешно смонтировано
-    	    ST7735_DisplayString(10, 90, "SD OK!", ST7735_GREEN, ST7735_BLACK);
+    	    ST7735_DisplayString(10, 90, "SD OK!", ST7735_WHITE, ST7735_BLACK);
     	}
 
       OV5640_StartCapture();
@@ -404,8 +404,8 @@ void SystemClock_Config(void)
   RCC_OscInitStruct.PLL.PLLM = 5;
   RCC_OscInitStruct.PLL.PLLN = 192;
   RCC_OscInitStruct.PLL.PLLP = 2;
-  RCC_OscInitStruct.PLL.PLLQ = 20;
-  RCC_OscInitStruct.PLL.PLLR = 8;
+  RCC_OscInitStruct.PLL.PLLQ = 8;
+  RCC_OscInitStruct.PLL.PLLR = 6;
   RCC_OscInitStruct.PLL.PLLRGE = RCC_PLL1VCIRANGE_2;
   RCC_OscInitStruct.PLL.PLLVCOSEL = RCC_PLL1VCOWIDE;
   RCC_OscInitStruct.PLL.PLLFRACN = 0;
